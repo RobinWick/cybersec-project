@@ -1,0 +1,18 @@
+{% extends 'pages/base.html' %}
+{% block title %} - My Notes{% endblock %}
+
+{% block content %}
+<h1>My Notes</h1>
+{% if notes %}
+    {% for note in notes %}
+    <div class="card">
+        <a class="note-link" href="/notes/{{ note.id }}/"><strong>{{ note.title }}</strong></a>
+        <span class="meta">{{ note.created_at|date:"Y-m-d H:i" }}</span>
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="card">
+        <p>No notes yet. <a href="/notes/create/">Create your first note.</a></p>
+    </div>
+{% endif %}
+{% endblock %}

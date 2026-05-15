@@ -1,0 +1,16 @@
+{% extends 'pages/base.html' %}
+{% block title %} - New Note{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:600px;">
+    <h1>New Note</h1>
+    <form method="POST">
+        {% csrf_token %}
+        <label>Title</label>
+        <input type="text" name="title" autofocus>
+        <label>Content</label>
+        <textarea name="content"></textarea>
+        <input type="submit" value="Save Note">
+    </form>
+</div>
+{% endblock %}

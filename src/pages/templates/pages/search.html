@@ -1,0 +1,26 @@
+{% extends 'pages/base.html' %}
+{% block title %} - Search{% endblock %}
+
+{% block content %}
+<h1>Search Notes</h1>
+<form method="GET" action="/search/">
+    <div class="search-bar">
+        <input type="text" name="q" value="{{ query }}" placeholder="Search by title..." autofocus>
+        <button type="submit">Search</button>
+    </div>
+</form>
+
+{% if query %}
+    {% if results %}
+        <p>Results for <strong>{{ query }}</strong>:</p>
+        {% for r in results %}
+        <div class="card">
+            <a class="note-link" href="/notes/{{ r.id }}/"><strong>{{ r.title }}</strong></a>
+            <p style="font-size:14px; margin:6px 0 0;">{{ r.content|truncatechars:120 }}</p>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>No notes found for <strong>{{ query }}</strong>.</p>
+    {% endif %}
+{% endif %}
+{% endblock %}

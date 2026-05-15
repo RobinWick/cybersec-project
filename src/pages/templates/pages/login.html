@@ -1,0 +1,18 @@
+{% extends 'pages/base.html' %}
+{% block title %} - Login{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:400px; margin:0 auto;">
+    <h1>Login</h1>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    <form method="POST">
+        {% csrf_token %}
+        <label>Username</label>
+        <input type="text" name="username" autofocus>
+        <label>Password</label>
+        <input type="password" name="password">
+        <input type="submit" value="Login">
+    </form>
+    <p style="margin-top:16px; font-size:14px;">No account? <a href="/register/">Register</a></p>
+</div>
+{% endblock %}
